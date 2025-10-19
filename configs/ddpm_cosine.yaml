@@ -1,0 +1,58 @@
+# DDPM with Cosine Schedule Configuration
+# Recommended configuration for best quality
+
+# Model
+model:
+  in_channels: 4          # [noisy_path, walls, start, end]
+  out_channels: 1         # predicted noise
+  model_dim: 128          # U-Net base dimension
+  time_dim: 128           # time embedding dimension
+  num_levels: 3           # number of down/upsampling levels
+
+# Data
+data:
+  data_dir: "data/dfs32"  # training data directory
+  batch_size: 64          # training batch size
+  num_workers: 4          # data loading workers
+  image_size: 32          # maze size
+  pin_memory: true        # pin memory for faster GPU transfer
+
+# Training
+training:
+  epochs: 40              # number of training epochs
+  learning_rate: 2e-4     # AdamW learning rate
+  weight_decay: 1e-2      # AdamW weight decay
+  grad_clip: 1.0          # gradient clipping norm
+  seed: 42                # random seed
+
+  # Logging and checkpointing
+  log_every: 100          # log every N steps
+  save_every: 5000        # save checkpoint every N steps
+  eval_every: 2000        # evaluate every N steps
+  output_dir: "outputs"   # output directory
+
+# Diffusion
+diffusion:
+  num_timesteps: 1000     # number of diffusion steps
+  schedule: "cosine"      # cosine or linear schedule
+
+# EMA (Exponential Moving Average)
+ema:
+  decay: 0.999            # EMA decay rate
+  update_after: 1000      # start EMA after N steps
+  use_ema: true           # whether to use EMA
+
+# Classifier-Free Guidance
+cfg:
+  drop_cond_prob: 0.1     # probability of dropping conditioning during training
+  guidance_scale: 2.0     # CFG guidance scale at inference time
+
+# Hardware
+device: "cuda"            # cuda or cpu
+mixed_precision: false    # mixed precision training (not implemented)
+
+# Wandb logging
+wandb:
+  project: "maze-diffusion"
+  entity: null            # wandb entity (null = default)
+  tags: ["ddpm", "cosine", "maze"]

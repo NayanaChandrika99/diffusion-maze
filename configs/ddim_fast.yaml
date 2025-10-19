@@ -1,0 +1,72 @@
+# DDIM Fast Sampling Configuration
+# Optimized for fast inference (<1s solve time)
+
+# Model (same as training)
+model:
+  in_channels: 4
+  out_channels: 1
+  model_dim: 128
+  time_dim: 128
+  num_levels: 3
+
+# Data (for evaluation)
+data:
+  data_dir: "data/dfs32"
+  batch_size: 32          # smaller batch for evaluation
+  num_workers: 2
+  image_size: 32
+  pin_memory: true
+
+# Training (can train with this config too)
+training:
+  epochs: 30
+  learning_rate: 2e-4
+  weight_decay: 1e-2
+  grad_clip: 1.0
+  seed: 42
+  log_every: 100
+  save_every: 3000
+  eval_every: 1500
+  output_dir: "outputs_ddim"
+
+# Diffusion
+diffusion:
+  num_timesteps: 1000
+  schedule: "cosine"      # cosine works best with DDIM
+
+# EMA
+ema:
+  decay: 0.999
+  update_after: 1000
+  use_ema: true
+
+# CFG
+cfg:
+  drop_cond_prob: 0.1
+  guidance_scale: 2.0     # higher guidance for faster convergence
+
+# DDIM specific settings
+ddim:
+  steps: 20               # number of DDIM steps (fast!)
+  eta: 0.0                # deterministic sampling (0 = deterministic, 1 = stochastic)
+
+# Evaluation
+eval:
+  num_samples: 1000       # number of test samples
+  ddim_steps: [10, 20, 30, 50]  # evaluate different step counts
+  guidance_scales: [1.0, 2.0, 3.0]  # evaluate different guidance scales
+  benchmark: true         # run speed benchmark
+
+# Demo settings
+demo:
+  ddim_steps: 20          # default steps for demo
+  guidance_scale: 2.0     # default guidance for demo
+  max_size: 64            # maximum maze size for demo
+
+# Hardware
+device: "cuda"
+
+# Wandb
+wandb:
+  project: "maze-diffusion-ddim"
+  tags: ["ddim", "fast", "maze"]

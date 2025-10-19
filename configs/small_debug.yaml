@@ -1,0 +1,66 @@
+# Small Debug Configuration
+# For quick testing and debugging
+
+# Small model for fast training/debugging
+model:
+  in_channels: 4
+  out_channels: 1
+  model_dim: 32           # much smaller model
+  time_dim: 32
+  num_levels: 2           # fewer levels
+
+# Data
+data:
+  data_dir: "data/debug"  # small debug dataset
+  batch_size: 16          # small batch size
+  num_workers: 2
+  image_size: 16          # smaller mazes
+  pin_memory: false
+
+# Training
+training:
+  epochs: 5               # very few epochs for debugging
+  learning_rate: 1e-3     # higher LR for faster convergence
+  weight_decay: 1e-4
+  grad_clip: 1.0
+  seed: 42
+  log_every: 10           # log frequently
+  save_every: 50          # save frequently
+  eval_every: 25
+  output_dir: "debug_outputs"
+
+# Diffusion
+diffusion:
+  num_timesteps: 100      # fewer steps for faster training
+  schedule: "cosine"
+
+# EMA
+ema:
+  decay: 0.99             # faster EMA
+  update_after: 100       # start EMA early
+  use_ema: true
+
+# CFG
+cfg:
+  drop_cond_prob: 0.2     # higher dropout for debugging
+  guidance_scale: 1.5
+
+# DDIM (for testing)
+ddim:
+  steps: 10               # very few steps
+  eta: 0.0
+
+# Hardware
+device: "cuda"            # use "cpu" if GPU unavailable
+
+# Debug settings
+debug:
+  overfit_batch: true     # overfit on single batch for debugging
+  print_model: true       # print model architecture
+  save_samples: true      # save generated samples
+  validate_often: true    # run validation frequently
+
+# Wandb (disable for debugging)
+wandb:
+  project: "maze-diffusion-debug"
+  disabled: true          # disable wandb for debugging

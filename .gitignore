@@ -1,0 +1,90 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.env/
+.venv/
+venv/
+env/
+.python-version
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# IDE / editor settings
+.vscode/
+.idea/
+*.code-workspace
+
+# Logs
+logs/
+*.log
+
+# Checkpoints, outputs, and intermediate artifacts
+outputs/
+ckpts/
+checkpoints/
+**/checkpoints/
+**/outputs/
+**/wandb/
+wandb/
+
+# Data artifacts
+data/
+datasets/
+*.npy
+*.npz
+
+# Notebooks and their checkpoints
+*.ipynb_checkpoints/
+.ipynb_checkpoints/
+
+# Cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+__pypackages__/
+
+# Coverage
+.coverage
+htmlcov/
+coverage.xml
+
+# Python tooling
+pip-wheel-metadata/
+.tox/
+.nox/
+
+# Gradio/Temp
+demo/__pycache__/
+tmp/
+*.tmp
+
+# Images and generated media
+images/
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# Model files
+model/
+**/*.pt
+**/*.pth
+**/*.ckpt
+
+# Local configs/secrets
+*.local
+*.secret
+*.env
+.env.*
+

@@ -13,7 +13,7 @@ src/
   infer/       # Inference interface (MazeSolver)
 demo/          # Gradio app
 configs/       # Optional configs (if used)
-scripts/       # (If present) data generation utilities
+scripts/       # Data generation utilities
 ```
 
 ## Quickstart

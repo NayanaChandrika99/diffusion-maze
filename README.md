@@ -1,6 +1,6 @@
 # Maze Diffusion Solver (Minimal)
 
-Train a diffusion model to generate valid paths in 2D mazes by diffusing only the path channel, conditioned on walls, start, and end.
+Train a diffusion model to generate valid paths in 2D mazes by diffusing only the path channel, conditioned on walls, start, and end. All the diffusion components are self implemented.
 
 ## Repo Layout
 
